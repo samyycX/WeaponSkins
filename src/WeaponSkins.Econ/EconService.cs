@@ -265,8 +265,6 @@ public class EconService
 
         Logger.LogInformation($"Finished parsing data in {totalWatch.ElapsedMilliseconds}ms.");
 
-        Core.Profiler.RecordTime("ParseEcon", totalWatch.ElapsedMilliseconds);
-
         var dataDirectory = Core.PluginDataDirectory;
 
         var options = new JsonSerializerOptions

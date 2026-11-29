@@ -19,6 +19,12 @@ file; their notes are on the [releases page](https://github.com/samyycX/WeaponSk
 
 ---
 
+## [0.11.1] - 2026-11-29
+
+- WeaponSkins no longer fails to load on SwiftlyS2 1.5.5 beta builds with
+  `Method not found: ... IContextedProfilerService.RecordTime`
+  ([#66](https://github.com/samyycX/WeaponSkins/issues/66)).
+
 ## [0.11.0] - 2026-11-23
 
 - Players who open `!ws` while spectating, or before joining a team, first choose whether

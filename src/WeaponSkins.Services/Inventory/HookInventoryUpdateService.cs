@@ -459,20 +459,23 @@ public class HookInventoryUpdateService : IInventoryUpdateService, IDisposable
         KnifeSkinData knife)
     {
         var item = weapon.AttributeManager.Item;
-        if (item.ItemDefinitionIndex != knife.DefinitionIndex)
+        var oldDefIndex = item.ItemDefinitionIndex;
+        if (oldDefIndex != knife.DefinitionIndex)
         {
-            weapon.AcceptInputAsync("ChangeSubclass", knife.DefinitionIndex.ToString());
+            weapon.AcceptInput("ChangeSubclass", knife.DefinitionIndex.ToString());
         }
 
-        var itemId = (ulong)Random.Shared.NextInt64(1, long.MaxValue);
-        item.ItemID = itemId;
-        item.ItemIDLow = (uint)itemId;
-        item.ItemIDHigh = (uint)(itemId >> 32);
+        var itemIdLow = (uint)Random.Shared.NextInt64(1, uint.MaxValue);
+        item.ItemID = ((ulong)uint.MaxValue << 32) | itemIdLow;
+        item.ItemIDLow = itemIdLow;
+        item.ItemIDHigh = uint.MaxValue;
         item.AccountID = (uint)knife.SteamID;
         item.Initialized = true;
         item.ItemDefinitionIndex = knife.DefinitionIndex;
         item.EntityQuality = (int)knife.Quality;
-        item.CustomName = knife.Nametag ?? string.Empty;
+        var customName = knife.Nametag ?? string.Empty;
+        item.CustomName = customName;
+        item.CustomNameOverride = customName;
 
         weapon.OriginalOwnerXuidLow = (uint)knife.SteamID;
         weapon.OriginalOwnerXuidHigh = (uint)(knife.SteamID >> 32);
@@ -503,6 +506,8 @@ public class HookInventoryUpdateService : IInventoryUpdateService, IDisposable
         item.ItemIDHighUpdated();
         item.AccountIDUpdated();
         item.InitializedUpdated();
+        item.ItemDefinitionIndexUpdated();
+        item.EntityQualityUpdated();
         item.CustomNameUpdated();
         item.AttributeList.AttributesUpdated();
         item.NetworkedDynamicAttributes.AttributesUpdated();
@@ -510,6 +515,8 @@ public class HookInventoryUpdateService : IInventoryUpdateService, IDisposable
         weapon.FallbackSeedUpdated();
         weapon.FallbackWearUpdated();
         weapon.FallbackStatTrakUpdated();
+
+
     }
 
     private void ApplyGlove(IPlayer player,
